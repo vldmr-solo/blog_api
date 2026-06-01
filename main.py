@@ -1,7 +1,7 @@
 from fastapi import FastAPI
-from routes import user, post
+from routes import posts, users
 
 app = FastAPI()
 
-app.include_router(user.router)
-app.include_router(post.router)
+app.include_router(users.router)
+app.include_router(posts.router)

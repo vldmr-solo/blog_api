@@ -16,7 +16,7 @@ def get_users():
 def get_user_by_id(user_id: int):
     user = find_user(user_id)
 
-    if user is None:
+    if not user:
         raise HTTPException(status_code=404, detail="User not found")
     
     return user
@@ -64,7 +64,7 @@ def get_users_posts_by_id(user_id: int):
 def delete_user(user_id: int):
     user = find_user(user_id)
 
-    if user is None:
+    if not user:
         raise HTTPException(status_code=404, detail="User not found")
     
     users.remove(user)
